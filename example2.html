@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Armstrong Number Checker</title>
+  <script style="color: black;">
+    function isArmstrongNumber(num) {
+      let sum = 0;
+      let temp = num;
+      let numberOfDigits = num.toString().length;
+
+      while (temp > 0) {
+        let digit = temp % 10;
+        sum += Math.pow(digit, numberOfDigits);
+        temp = Math.floor(temp / 10);
+      }
+
+      return sum === num;
+    }
+
+    function checkNumber() {
+      let number = parseInt(document.getElementById("num").value);
+      let resultText = `The number ${number} is ` + (isArmstrongNumber(number) ? "an Armstrong number." : "not an Armstrong number.");
+      document.getElementById("result").style.color="#00ff00";
+      document.getElementById("result").textContent = resultText;
+    }
+  </script>
+</head>
+<body style="background-color:brown;font-size: 18px; color: black;">
+  <h1>Armstrong Number Checker</h1>
+  <form onsubmit="event.preventDefault();">
+    <label for="num">Enter a number:</label>
+    <input type="number" id="num" name="num" required>
+    <button type="submit" onclick="checkNumber();">Check</button>
+  </form>
+  <p id="result"></p> 
+</body>
+</html>

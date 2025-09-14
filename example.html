@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Factorial Calculator</title>
+  <script style="color: black;">
+    function calculateFactorial() {
+      let number = parseInt(document.getElementById("num").value);
+      if (isNaN(number) || number < 0) {
+        document.getElementById("result").textContent = "Please enter a non-negative integer.";
+        return;
+      }
+      let factorial = 1;
+      for (let i = 1; i <= number; i++) {
+        factorial *= i;
+      }
+      document.getElementById("result").style.color="#00FF00";
+      document.getElementById("result").textContent = `The factorial of ${number} is ${factorial}.`;
+    }
+  </script>
+</head>
+<body style="background-color: aqua;font-size: 18px; color: black;">
+  <h1>Factorial Calculator</h1>
+  <form onsubmit="event.preventDefault(); ">
+    <label for="num">Enter a number:</label>
+    <input type="number" id="num" name="num" min="0" required>
+    <button type="submit" onclick="calculateFactorial();">Calculate Factorial</button>
+  </form>
+  <p id="result"></p>
+</body>
+</html>
